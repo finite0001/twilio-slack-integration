@@ -49,13 +49,12 @@ export default async function handler(req, res) {
 
     const slackMessage = {
       channel: SLACK_CHANNEL_ID,
-      text: `📱 *SMS from ${From}*`,
       blocks: [
         {
           type: 'section',
           text: {
             type: 'mrkdwn',
-            text: `*SMS from:* ${From}\\n*Message:* ${escapeSlackText(Body)}`,
+            text: `*SMS from:* ${From}\n*Message:* ${escapeSlackText(Body)}`,
           },
         },
         {
